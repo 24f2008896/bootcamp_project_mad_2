@@ -16,7 +16,9 @@ class ParkingLot(db.Model):
     location = db.Column(db.String(200),nullable=False)
     price = db.Column(db.Float,nullable=False)
     total_spots = db.Column(db.Integer,nullable=False)
+    
     parking_spots = db.relationship('ParkingSpot',backref='parking_lot',lazy=True)
+
 
 class ParkingSpot(db.Model):
     id = db.Column(db.Integer,primary_key=True)
