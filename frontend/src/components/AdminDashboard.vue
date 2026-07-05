@@ -6,11 +6,12 @@
     </header>
     <nav>
       <button @click="activeTab='lot'">Lots</button>
+      <button @click="activeTab='create'" :class="{active:activeTab==='create'}">Create</button>
       <button @click="activeTab='user'">Users</button>
     </nav>
     <main>
-      <p>Welcome to the admin dashboard</p>
       <AdminLots v-if="activeTab==='lot'"></AdminLots>
+      <AdminCreateLot v-if="activeTab==='create'"></AdminCreateLot>
       <AdminUsers v-if="activeTab==='user'"></AdminUsers>
     </main>
 
@@ -18,6 +19,7 @@
 </template>
 
 <script>
+import AdminCreateLot from './AdminCreateLot.vue';
 import AdminLots from './AdminLots.vue';
 import AdminUsers from './AdminUsers.vue';
 
@@ -25,7 +27,8 @@ export default{
   name:'AdminDashboard',
   components:{
     AdminLots,
-    AdminUsers
+    AdminUsers,
+    AdminCreateLot
   },
   emits:['logged-out'],
   data(){

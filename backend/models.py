@@ -8,7 +8,8 @@ class User(db.Model):
     email = db.Column(db.String(80),nullable=False)
     password = db.Column(db.String(120),nullable=False)
     role = db.Column(db.String(20),nullable=False,default='user')
-
+    reservations = db.relationship("Reservation",backref='user',lazy=True)
+    
 class ParkingLot(db.Model):
     id = db.Column(db.Integer,primary_key=True)
     name = db.Column(db.String(100),nullable=False)
@@ -16,7 +17,7 @@ class ParkingLot(db.Model):
     location = db.Column(db.String(200),nullable=False)
     price = db.Column(db.Float,nullable=False)
     total_spots = db.Column(db.Integer,nullable=False)
-    
+    is_deleted = db.Column(db.Boolean,default=False,nullable=False)
     parking_spots = db.relationship('ParkingSpot',backref='parking_lot',lazy=True)
 
 

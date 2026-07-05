@@ -25,7 +25,7 @@ export default{
   methods:{
     async fetch_details(){
       const token = localStorage.getItem('admin_token')
-      const resp = await axios.get('http://127.0.0.1:5000/api/get/parkinglots',{
+      const resp = await axios.get('http://127.0.0.1:5000/api/get/parkingLots',{
         headers:{
           Authorization: `Bearer ${token}`
         }
